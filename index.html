@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>PilihMobil — SAW & PROMETHEE</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">Pilih<span>Mobil</span></div>
+  <div class="topbar-right">
+    <div class="method-pills">
+      <div class="mpill mpill-saw">SAW</div>
+      <div class="mpill mpill-pro">PROMETHEE</div>
+    </div>
+    <button class="theme-btn" id="themeBtn" title="Toggle tema" aria-label="Toggle dark mode">☀</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-tag">Sistem Penunjang Keputusan · Jabodetabek 2025</div>
+  <h1>Dua metode, satu keputusan <em>terbaik</em></h1>
+  <p>SAW dan PROMETHEE II dihitung serentak — bandingkan hasilnya, pahami perbedaannya, buat pilihan yang tepat.</p>
+  <div class="method-badge-row">
+    <div class="method-badge mb-saw">
+      <div class="mb-dot" style="background:var(--saw)"></div>
+      Simple Additive Weighting
+    </div>
+    <div class="method-badge mb-pro">
+      <div class="mb-dot" style="background:var(--pro)"></div>
+      PROMETHEE II
+    </div>
+  </div>
+</section>
+
+<div class="main">
+
+  <aside>
+    <div class="panel">
+      <div class="panel-title">Parameter Anda</div>
+      <div class="panel-sub">Sesuaikan dengan kondisi nyata di Jabodetabek</div>
+
+      <div class="sect-label">Kondisi Harian</div>
+
+      <div class="sl-row">
+        <div><div class="sl-name">Harga BBM non-subsidi</div><div class="sl-sub">Rp per liter</div></div>
+        <div class="sl-val" id="v-bbm">16.500</div>
+      </div>
+      <input type="range" min="12000" max="22000" step="500" value="16500" id="sl-bbm" oninput="syncSlider('bbm',this.value)">
+
+      <div style="height:.75rem"></div>
+      <div class="sl-row">
+        <div><div class="sl-name">Jarak komuter PP</div><div class="sl-sub">km per hari</div></div>
+        <div class="sl-val" id="v-km">40 km</div>
+      </div>
+      <input type="range" min="10" max="120" step="5" value="40" id="sl-km" oninput="syncSlider('km',this.value)">
+
+      <div style="height:.75rem"></div>
+      <div class="sl-row">
+        <div><div class="sl-name">Kemacetan</div><div class="sl-sub">1=ringan · 2=sedang · 3=parah</div></div>
+        <div class="sl-val" id="v-mac">Sedang</div>
+      </div>
+      <input type="range" min="1" max="3" step="1" value="2" id="sl-mac" oninput="syncSlider('mac',this.value)">
+
+      <div style="height:.75rem"></div>
+      <div class="sl-row">
+        <div><div class="sl-name">Charging di rumah / kantor</div><div class="sl-sub">0=tidak · 1=ada wallbox</div></div>
+        <div class="sl-val" id="v-home">Ada</div>
+      </div>
+      <input type="range" min="0" max="1" step="1" value="1" id="sl-home" oninput="syncSlider('home',this.value)">
+
+      <div style="height:.75rem"></div>
+      <div class="sl-row">
+        <div><div class="sl-name">Perjalanan luar Jabodetabek</div><div class="sl-sub">kali per bulan</div></div>
+        <div class="sl-val" id="v-luar">2×/bln</div>
+      </div>
+      <input type="range" min="0" max="12" step="1" value="2" id="sl-luar" oninput="syncSlider('luar',this.value)">
+
+      <div style="height:.75rem"></div>
+      <div class="sl-row">
+        <div><div class="sl-name">Budget pembelian</div><div class="sl-sub">juta rupiah</div></div>
+        <div class="sl-val" id="v-budget">500 jt</div>
+      </div>
+      <input type="range" min="250" max="900" step="25" value="500" id="sl-budget" oninput="syncSlider('budget',this.value)">
+
+      <div class="sep"></div>
+      <div class="sect-label">Bobot Kriteria (jumlah harus = 1,00)</div>
+
+      <div id="weight-rows"></div>
+      <div class="wt-total" id="wt-total">Total bobot: 1,00</div>
+
+      <button class="btn-run" id="btnRun" onclick="runAll()">
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3 2l10 5.5L3 13V2z" fill="currentColor"/></svg>
+        Hitung SAW &amp; PROMETHEE
+      </button>
+    </div>
+  </aside>
+
+  <div class="results-col" id="resultsCol">
+    <div class="empty-state">
+      <div class="empty-icon">⚖</div>
+      <div class="empty-title">Siap menghitung</div>
+      <div class="empty-desc">Sesuaikan parameter di kiri, lalu tekan <strong>Hitung SAW &amp; PROMETHEE</strong></div>
+    </div>
+  </div>
+
+</div><footer>PilihMobil · SAW & PROMETHEE · Data Jabodetabek 2025 · Untuk keperluan akademik & edukatif · Bukan afiliasi merek</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
